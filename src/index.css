@@ -1,0 +1,10 @@
+/* StitchBill styles — LithosPOS back-office v4 design language.
+   base       tokens (light + dark), legacy aliases, utilities
+   shell      header pills, hover sidebar, drawer, mobile dock
+   components buttons, cards, KPI tiles, tables, chips, fields, dialogs, POS
+   catalogue  item list + item editor (type cards, variants, combos, modifiers) */
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/components.css';
+@import './styles/catalogue.css';
+@import './styles/pages.css';

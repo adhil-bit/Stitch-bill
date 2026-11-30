@@ -1,0 +1,88 @@
+/* ============================================================
+   Page-specific styling
+   (dashboard hero, legacy metric tones, misc page bits)
+   ============================================================ */
+
+/* ---- dashboard hero ---- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--orange-soft) 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+  box-shadow: var(--shadow-sm);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--tone-orange-bg) 0%, transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+html.dark .hero {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 106, 61, 0.12) 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+}
+.h-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.h-title {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+.h-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ---- legacy metric tones (still used by older panels) ---- */
+.metric--blue {
+  border-left: 3px solid var(--tone-blue);
+}
+.metric--green {
+  border-left: 3px solid var(--tone-green);
+}
+.metric--purple {
+  border-left: 3px solid var(--tone-violet);
+}
+.metric--amber {
+  border-left: 3px solid var(--tone-amber);
+}
+
+/* ---- brand alias (kept for older selectors/tests) ---- */
+.brand.nav-brand {
+  color: inherit;
+  text-decoration: none;
+}

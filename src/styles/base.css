@@ -1,0 +1,527 @@
+/* ============================================================
+   StitchBill — design tokens & base
+   Mirrors the LithosPOS back-office v4 design system
+   (lpos-backoffice-v4/src/styles/design-system.css): Plus Jakarta
+   Sans, neutral #f7f7f7 canvas, white surfaces on hairline borders,
+   ink (#0B1220) pill actions, orange accent, pastel tone tints.
+   Light theme on :root, dark theme on html.dark.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* accent */
+  --orange: #ff6a3d;
+  --orange-2: #ff4e14;
+  --orange-soft: #fff4ed;
+
+  /* surfaces */
+  --bg-page: #f7f7f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fafbfd;
+  --bg-muted: #f5f6fa;
+
+  /* lines */
+  --border: #f1f3f7;
+  --border-strong: #e6e9ef;
+  --divider: #e5e7eb;
+
+  /* text */
+  --text-primary: #0b1220;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-faded: #94a3b8;
+  --text-soft: #cbd5e1;
+
+  /* ink — primary action colour; flips to white in dark mode */
+  --ink: #0b1220;
+  --ink-inverse: #ffffff;
+  --ink-shadow: 0 8px 18px -8px rgba(11, 18, 32, 0.55);
+  --ink-shadow-strong: 0 6px 14px -6px rgba(11, 18, 32, 0.55);
+
+  /* elevation */
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 14px -6px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 40px 120px rgba(15, 23, 42, 0.18), 0 8px 30px rgba(15, 23, 42, 0.06);
+  --ring-focus: 0 0 0 4px rgba(11, 18, 32, 0.06);
+
+  /* semantic tones — soft background + strong foreground pairs */
+  --tone-green-bg: #d1fae5;
+  --tone-green: #047857;
+  --tone-amber-bg: #fef3c7;
+  --tone-amber: #b45309;
+  --tone-red-bg: #fee2e2;
+  --tone-red: #dc2626;
+  --tone-blue-bg: #eff6ff;
+  --tone-blue: #1d4ed8;
+  --tone-violet-bg: #f3e8ff;
+  --tone-violet: #7c3aed;
+  --tone-orange-bg: #ffedd5;
+  --tone-orange: #c2410c;
+  --tone-slate-bg: #f1f5f9;
+  --tone-slate: #475569;
+
+  /* KPI icon tints (BO dashboard kpi-card tones) */
+  --kpi-sales: #fff4ed;
+  --kpi-orders: #eef4ff;
+  --kpi-profit: #eefbf3;
+  --kpi-refunds: #fee2e2;
+  --kpi-customers: #f3e8ff;
+  --kpi-tax: #fef3c7;
+  --kpi-neutral: #f1f5f9;
+
+  /* chart palette (BO dashboard) */
+  --chart-1: #ff6a3d;
+  --chart-2: #3b82f6;
+  --chart-3: #10b981;
+  --chart-4: #8b5cf6;
+  --chart-5: #f59e0b;
+  --chart-muted: #cbd5e1;
+
+  /* radii */
+  --r-s: 10px;
+  --r-m: 14px;
+  --r-l: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-normal: 180ms;
+  --dur-slow: 340ms;
+
+  /* layout */
+  --header-h: 90px;
+  --dock-h: 72px;
+
+  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- legacy aliases (pages still reference these inline) ---- */
+  --fluent-blue: var(--ink);
+  --fluent-blue-dark: var(--ink);
+  --fluent-blue-light: var(--text-faded);
+  --fluent-blue-bg: var(--bg-muted);
+  --fluent-green: var(--tone-green);
+  --fluent-green-bg: var(--tone-green-bg);
+  --fluent-red: var(--tone-red);
+  --fluent-red-bg: var(--tone-red-bg);
+  --fluent-amber: var(--tone-amber);
+  --fluent-amber-bg: var(--tone-amber-bg);
+  --fluent-purple: var(--tone-violet);
+  --fluent-purple-bg: var(--tone-violet-bg);
+  --n-1: var(--bg-surface);
+  --n-2: var(--bg-subtle);
+  --n-3: var(--bg-muted);
+  --n-4: var(--border);
+  --n-5: var(--border-strong);
+  --n-6: var(--text-soft);
+  --n-7: var(--text-faded);
+  --n-8: var(--text-muted);
+  --n-9: var(--text-secondary);
+  --n-10: var(--text-primary);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --text-disabled: var(--text-faded);
+  --shadow-xs: var(--shadow-sm);
+  --shadow-card: var(--shadow-sm);
+  --shadow-float: var(--shadow-md);
+  --shadow-pop: var(--shadow-lg);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --orange-soft: rgba(255, 106, 61, 0.14);
+
+  --bg-page: #0a0a0a;
+  --bg-surface: #151515;
+  --bg-subtle: #1a1a1a;
+  --bg-muted: #222222;
+
+  --border: #262626;
+  --border-strong: #2e2e2e;
+  --divider: #2e2e2e;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-faded: #737373;
+  --text-soft: #525252;
+
+  --ink: #ffffff;
+  --ink-inverse: #0a0a0a;
+  --ink-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+  --ink-shadow-strong: 0 6px 14px -6px rgba(0, 0, 0, 0.7);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 40px 120px rgba(0, 0, 0, 0.7), 0 8px 30px rgba(0, 0, 0, 0.5);
+  --ring-focus: 0 0 0 4px rgba(255, 255, 255, 0.08);
+
+  --tone-green-bg: rgba(16, 185, 129, 0.18);
+  --tone-green: #6ee7b7;
+  --tone-amber-bg: rgba(245, 158, 11, 0.2);
+  --tone-amber: #fcd34d;
+  --tone-red-bg: rgba(220, 38, 38, 0.2);
+  --tone-red: #fca5a5;
+  --tone-blue-bg: rgba(59, 130, 246, 0.2);
+  --tone-blue: #93c5fd;
+  --tone-violet-bg: rgba(139, 92, 246, 0.2);
+  --tone-violet: #c4b5fd;
+  --tone-orange-bg: rgba(255, 165, 0, 0.2);
+  --tone-orange: #fdba74;
+  --tone-slate-bg: var(--bg-muted);
+  --tone-slate: var(--text-secondary);
+
+  /* BO dark mode flattens every icon tint to the muted surface */
+  --kpi-sales: var(--bg-muted);
+  --kpi-orders: var(--bg-muted);
+  --kpi-profit: var(--bg-muted);
+  --kpi-refunds: var(--bg-muted);
+  --kpi-customers: var(--bg-muted);
+  --kpi-tax: var(--bg-muted);
+  --kpi-neutral: var(--bg-muted);
+
+  --chart-muted: #404040;
+}
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 30px;
+}
+h2 {
+  font-size: 22px;
+}
+h3 {
+  font-size: 16px;
+}
+h4 {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--orange);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-soft);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faded);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- motion keyframes ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- layout utilities ---------- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wrap,
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.gap-4 {
+  gap: 4px;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-12 {
+  gap: 12px;
+}
+.gap-16 {
+  gap: 16px;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mb-16 {
+  margin-bottom: 16px;
+}
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+.center {
+  text-align: center;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .grid-3,
+  .grid-2,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .grid-3,
+  .grid-2,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.split {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+.cols-main-side {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+.cols-qr-form {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+}
+.cols-item-filter {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  grid-template-columns: minmax(200px, 400px) 180px 1fr;
+  margin-bottom: 16px;
+}
+@media (max-width: 1100px) {
+  .cols-main-side {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+@media (max-width: 900px) {
+  .cols-main-side,
+  .cols-qr-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .cols-item-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cols-item-filter .searchbox {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .hide-sm {
+    display: none !important;
+  }
+}
+
+/* ---------- text utilities ---------- */
+.text-primary {
+  color: var(--text-primary);
+}
+.text-secondary {
+  color: var(--text-muted);
+}
+.text-faded {
+  color: var(--text-faded);
+}
+.text-red {
+  color: var(--tone-red);
+}
+.text-green {
+  color: var(--tone-green);
+}
+.text-blue {
+  color: var(--text-primary);
+}
+.text-orange {
+  color: var(--orange);
+}
+.text-xs {
+  font-size: 11.5px;
+}
+.text-sm {
+  font-size: 12.5px;
+}
+.text-lg {
+  font-size: 16px;
+}
+.text-bold {
+  font-weight: 700;
+}
+.tnum,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
